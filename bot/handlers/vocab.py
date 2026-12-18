@@ -22,11 +22,11 @@ def format_word_card(data: dict) -> str:
     """Format vocabulary card beautifully."""
     collocations = ", ".join(data.get("collocations", []))
     card = (
-        f"📚 <b>Kun so'zi (Word of the Day)</b>\n\n"
+        f"📚 <b>Kun soʻzi (Word of the Day)</b>\n\n"
         f"🔤 <b>{data.get('word', '').upper()}</b> <code>{data.get('phonetic', '')}</code>\n"
         f"🏷️ <i>{data.get('part_of_speech', '')}</i>\n\n"
-        f"🇺🇿 <b>O'zbekcha ma'nosi:</b> {data.get('translation_uz', '')}\n"
-        f"📖 <b>Ta'rifi:</b> <i>{data.get('definition_en', '')}</i>\n\n"
+        f"🇺🇿 <b>Oʻzbekcha maʼnosi:</b> {data.get('translation_uz', '')}\n"
+        f"📖 <b>Taʼrifi:</b> <i>{data.get('definition_en', '')}</i>\n\n"
         f"💬 <b>Misollar:</b>\n"
         f"• 🇬🇧 {data.get('example_en', '')}\n"
         f"• 🇺🇿 {data.get('example_uz', '')}\n"
@@ -34,12 +34,12 @@ def format_word_card(data: dict) -> str:
     if collocations:
         card += f"\n🔗 <b>Foydali birikmalar:</b> <i>{collocations}</i>\n"
 
-    card += "\n<i>Tugmalar orqali to'g'ri talaffuzni eshitishingiz va lug'atingizga saqlab qo'yishingiz mumkin.</i>"
+    card += "\n<i>Tugmalar orqali toʻgʻri talaffuzni eshitishingiz va lugʻatingizga saqlab qoʻyishingiz mumkin.</i>"
     return card
 
 
 @router.message(Command("vocab"))
-@router.message(F.text == "📚 Kun So'zi & Lug'at")
+@router.message(F.text == "📚 Kun Soʻzi & Lugʻat")
 async def btn_vocab_mode(message: Message) -> None:
     """Send Word of the Day to user."""
     user = await get_or_create_user(
@@ -62,7 +62,7 @@ async def btn_vocab_mode(message: Message) -> None:
 async def cb_next_word(callback: CallbackQuery) -> None:
     """Fetch another word."""
     user = await get_or_create_user(user_id=callback.from_user.id)
-    await callback.answer("Yangi so'z yuklanmoqda...")
+    await callback.answer("Yangi soʻz yuklanmoqda...")
     data = await generate_daily_word(level=user.level or "B1")
     word_key = data.get("word", "").lower()
     _WORD_CACHE[word_key] = data
@@ -106,9 +106,9 @@ async def cb_save_word(callback: CallbackQuery) -> None:
             example_uz=data.get("example_uz"),
         )
         await add_points(callback.from_user.id, points=2)
-        await callback.answer("⭐ So'z shaxsiy lug'atingizga saqlandi!", show_alert=True)
+        await callback.answer("⭐ Soʻz shaxsiy lugʻatingizga saqlandi!", show_alert=True)
     else:
-        await callback.answer("So'z saqlandi!")
+        await callback.answer("Soʻz saqlandi!")
 
 
 @router.message(Command("mywords"))
@@ -117,17 +117,17 @@ async def cmd_my_words(message: Message) -> None:
     words = await get_user_vocabularies(message.from_user.id, limit=20)
     if not words:
         await message.answer(
-            "📭 <b>Lug'atingiz hozircha bo'sh!</b>\n\n"
-            "Kun so'zi bo'limidan yoki suhbat davomida yangi so'zlarni <b>⭐ Lug'atimga saqlash</b> tugmasi orqali yig'ib borishingiz mumkin.",
+            "📭 <b>Lugʻatingiz hozircha boʻsh!</b>\n\n"
+            "Kun soʻzi boʻlimidan yoki suhbat davomida yangi soʻzlarni <b>⭐ Lugʻatimga saqlash</b> tugmasi orqali yigʻib borishingiz mumkin.",
             parse_mode="HTML",
         )
         return
 
-    text = "📚 <b>Siz saqlagan so'zlar ro'yxati:</b>\n\n"
+    text = "📚 <b>Siz saqlagan soʻzlar roʻyxati:</b>\n\n"
     for idx, w in enumerate(words, start=1):
         status = "✅" if w.mastered else "📖"
         phon = f"<code>{w.phonetic}</code>" if w.phonetic else ""
         text += f"{idx}. {status} <b>{w.word}</b> {phon} — {w.translation_uz}\n"
 
-    text += "\n<i>Doimiy takrorlash orqali so'zlarni mustahkamlang!</i>"
+    text += "\n<i>Doimiy takrorlash orqali soʻzlarni mustahkamlang!</i>"
     await message.answer(text, parse_mode="HTML")

@@ -32,7 +32,7 @@ async def btn_quiz_mode(message: Message) -> None:
     question_text = (
         f"🧩 <b>Ingliz tili testi ({user.level})</b>\n\n"
         f"❓ <b>Savol:</b>\n<i>{quiz_data.get('question')}</i>\n\n"
-        f"<i>To'g'ri javob variantini tanlang:</i>"
+        f"<i>Toʻgʻri javob variantini tanlang:</i>"
     )
 
     kb = get_quiz_keyboard(quiz_data.get("options", []), quiz_data.get("correct_index", 0))
@@ -48,7 +48,7 @@ async def cb_quiz_answer(callback: CallbackQuery) -> None:
 
     quiz = _USER_QUIZZES.get(callback.from_user.id, {})
     options = quiz.get("options", [])
-    explanation = quiz.get("explanation_uz", "Qoidaga asosan to'g'ri variant tanlanadi.")
+    explanation = quiz.get("explanation_uz", "Qoidaga asosan toʻgʻri variant tanlanadi.")
     question = quiz.get("question", "")
 
     letters = ["A", "B", "C", "D"]
@@ -59,12 +59,12 @@ async def cb_quiz_answer(callback: CallbackQuery) -> None:
     is_correct = selected_idx == correct_idx
     if is_correct:
         pts = await add_points(callback.from_user.id, points=5)
-        header = f"🎉 <b>BARAKALLA! TO'G'RI JAVOB!</b> (+5 ball 🏆)\nJami ballaringiz: <b>{pts} ball</b>"
+        header = f"🎉 <b>BARAKALLA! TOʻGʻRI JAVOB!</b> (+5 ball 🏆)\nJami ballaringiz: <b>{pts} ball</b>"
     else:
         header = (
-            f"❌ <b>Noto'g'ri javob.</b>\n"
+            f"❌ <b>Notoʻgʻri javob.</b>\n"
             f"Siz tanladingiz: <b>{user_letter}</b>\n"
-            f"To'g'ri javob: <b>{correct_letter}) {correct_answer_text}</b>"
+            f"Toʻgʻri javob: <b>{correct_letter}) {correct_answer_text}</b>"
         )
 
     result_text = (
@@ -97,7 +97,7 @@ async def cb_next_quiz(callback: CallbackQuery) -> None:
     question_text = (
         f"🧩 <b>Ingliz tili testi ({user.level})</b>\n\n"
         f"❓ <b>Savol:</b>\n<i>{quiz_data.get('question')}</i>\n\n"
-        f"<i>To'g'ri javob variantini tanlang:</i>"
+        f"<i>Toʻgʻri javob variantini tanlang:</i>"
     )
 
     kb = get_quiz_keyboard(quiz_data.get("options", []), quiz_data.get("correct_index", 0))

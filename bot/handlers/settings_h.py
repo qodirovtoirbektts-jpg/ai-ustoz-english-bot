@@ -19,7 +19,7 @@ router = Router(name="settings_router")
 
 def format_profile_text(user) -> str:
     """Format user profile status."""
-    audio_status = "🔊 Yoqilgan (Ovoz bilan gapiradi)" if user.audio_enabled else "🔇 O'chirilgan (Faqat matn)"
+    audio_status = "🔊 Yoqilgan (Ovoz bilan gapiradi)" if user.audio_enabled else "🔇 Oʻchirilgan (Faqat matn)"
     voice_name = "🇺🇸 AQSh (Aria)"
     if "Guy" in (user.voice or ""):
         voice_name = "🇺🇸 AQSh (Guy)"
@@ -32,11 +32,11 @@ def format_profile_text(user) -> str:
         f"⚙️ <b>Shaxsiy Profil va Sozlamalar</b>\n\n"
         f"👤 <b>Foydalanuvchi:</b> {user.first_name}\n"
         f"📊 <b>Ingliz tili darajasi:</b> <code>{user.level}</code>\n"
-        f"🏆 <b>To'plangan ballar:</b> <code>{user.total_points} ball</code>\n"
+        f"🏆 <b>Toʻplangan ballar:</b> <code>{user.total_points} ball</code>\n"
         f"🔥 <b>Faollik seriyasi:</b> <code>{user.streak_days} kun</code>\n"
         f"🎙️ <b>Ovozli javob:</b> {audio_status}\n"
         f"🗣️ <b>Tanlangan aksent:</b> {voice_name}\n\n"
-        f"<i>Quyidagi tugmalar orqali sozlamalarni o'zgartirishingiz mumkin:</i>"
+        f"<i>Quyidagi tugmalar orqali sozlamalarni oʻzgartirishingiz mumkin:</i>"
     )
 
 
@@ -58,7 +58,7 @@ async def btn_settings(message: Message) -> None:
 async def cb_change_level(callback: CallbackQuery) -> None:
     """Show level options."""
     await callback.message.edit_text(
-        "📊 <b>O'zingizga mos CEFR darajasini tanlang:</b>",
+        "📊 <b>Oʻzingizga mos CEFR darajasini tanlang:</b>",
         reply_markup=get_level_keyboard(),
         parse_mode="HTML",
     )
@@ -71,7 +71,7 @@ async def cb_set_level(callback: CallbackQuery) -> None:
     level = callback.data.split(":")[1]
     await update_user_level(callback.from_user.id, level)
     user = await get_or_create_user(user_id=callback.from_user.id)
-    await callback.answer(f"Darajangiz {level} ga o'zgartirildi!")
+    await callback.answer(f"Darajangiz {level} ga oʻzgartirildi!")
     text = format_profile_text(user)
     kb = get_settings_keyboard(user.audio_enabled, user.level, user.voice)
     await callback.message.edit_text(text, reply_markup=kb, parse_mode="HTML")
@@ -82,7 +82,7 @@ async def cb_toggle_audio(callback: CallbackQuery) -> None:
     """Toggle voice audio on/off."""
     new_state = await toggle_audio_enabled(callback.from_user.id)
     user = await get_or_create_user(user_id=callback.from_user.id)
-    status_msg = "Ovozli javob yoqildi 🔊" if new_state else "Ovozli javob o'chirildi 🔇"
+    status_msg = "Ovozli javob yoqildi 🔊" if new_state else "Ovozli javob oʻchirildi 🔇"
     await callback.answer(status_msg)
     text = format_profile_text(user)
     kb = get_settings_keyboard(user.audio_enabled, user.level, user.voice)
@@ -106,7 +106,7 @@ async def cb_set_voice(callback: CallbackQuery) -> None:
     voice = callback.data.split(":")[1]
     await update_user_voice(callback.from_user.id, voice)
     user = await get_or_create_user(user_id=callback.from_user.id)
-    await callback.answer("Ovoz muvaffaqiyatli o'zgartirildi!")
+    await callback.answer("Ovoz muvaffaqiyatli oʻzgartirildi!")
     text = format_profile_text(user)
     kb = get_settings_keyboard(user.audio_enabled, user.level, user.voice)
     await callback.message.edit_text(text, reply_markup=kb, parse_mode="HTML")

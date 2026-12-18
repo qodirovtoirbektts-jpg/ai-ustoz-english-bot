@@ -43,7 +43,7 @@ async def handle_voice_message(message: Message) -> None:
         feedback = await analyze_voice_audio(audio_bytes=audio_bytes, mime_type=mime)
     except Exception as e:
         logger.error(f"Gemini voice analysis failed: {e}")
-        feedback = "⚠️ Ovozni tahlil qilishda nosozlik bo'ldi. Iltimos, aniqroq talaffuz qilib qayta yuboring."
+        feedback = "⚠️ Ovozni tahlil qilishda nosozlik boʻldi. Iltimos, aniqroq talaffuz qilib qayta yuboring."
 
     # Save to history & add points (+5 points for speaking!)
     await save_message(user.id, mode="voice", role="user", text="[Voice Recording]")

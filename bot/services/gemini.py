@@ -16,7 +16,7 @@ from bot.utils.prompts import (
 logger = logging.getLogger(__name__)
 
 # Cascading model priority in case of 503 load spikes
-MODELS = ["gemini-3.5-flash", "gemini-3.7-flash", "gemini-3.1-flash-lite", "gemini-3.8-flash"]
+MODELS = ["gemini-3.5-flash", "gemini-3.7-flash", "gemini-3.1-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash"]
 
 
 async def call_gemini(
@@ -58,7 +58,7 @@ async def call_gemini(
                 last_error = str(e)
 
     logger.error(f"All Gemini models failed. Last error: {last_error}")
-    return "Kechirasiz, sun'iy intellekt xizmatida vaqtinchalik yuklama yuqori. Iltimos, birozdan so'ng qayta urinib ko'ring."
+    return "Kechirasiz, sunʼiy intellekt xizmatida vaqtinchalik yuklama yuqori. Iltimos, birozdan soʻng qayta urinib koʻring."
 
 
 async def generate_tutor_reply(
@@ -136,7 +136,7 @@ Return ONLY valid JSON in this exact structure:
   "definition_en": "able to recover quickly from difficult conditions",
   "translation_uz": "chidamli, sinovlarga bardoshli",
   "example_en": "She is resilient and never gives up even in tough times.",
-  "example_uz": "U chidamli va qiyin damlarda ham aslo taslim bo'lmaydi.",
+  "example_uz": "U chidamli va qiyin damlarda ham aslo taslim boʻlmaydi.",
   "collocations": ["resilient economy", "resilient nature"]
 }}
 """
@@ -157,9 +157,9 @@ Return ONLY valid JSON in this exact structure:
         "phonetic": "/pəˈsɪs.tənt/",
         "part_of_speech": "adjective",
         "definition_en": "continuing firmly or obstinately in a course of action",
-        "translation_uz": "qat'iyatli, tirishqoq",
+        "translation_uz": "qatʼiyatli, tirishqoq",
         "example_en": "Be persistent in learning English every day.",
-        "example_uz": "Har kuni ingliz tilini o'rganishda qat'iyatli bo'ling.",
+        "example_uz": "Har kuni ingliz tilini oʻrganishda qatʼiyatli boʻling.",
         "collocations": ["persistent effort", "persistent rain"],
     }
 
@@ -175,7 +175,7 @@ Return ONLY valid JSON in this exact structure:
   "question": "If I _____ enough time yesterday, I would have joined the speaking club.",
   "options": ["had had", "have", "had", "would have"],
   "correct_index": 0,
-  "explanation_uz": "Bu 3-tur shart mayli (Third Conditional). O'tgan zamondagi nereal shart uchun 'had + V3' (had had) ishlatiladi."
+  "explanation_uz": "Bu 3-tur shart mayli (Third Conditional). Oʻtgan zamondagi nereal shart uchun 'had + V3' (had had) ishlatiladi."
 }}
 """
     contents = [{"parts": [{"text": prompt}]}]

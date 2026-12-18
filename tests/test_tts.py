@@ -4,10 +4,10 @@ from bot.services.tts import clean_text_for_speech
 
 
 def test_clean_text_for_speech():
-    sample = "🗣️ **Tutor:**\nHello there! How was your weekend?\n\n💡 **Grammatika & Maslahat:**\n❌ Noto'g'ri: I go to park\n✅ To'g'ri: I went to the park"
+    sample = "🗣️ **Tutor:**\nHello there! How was your weekend?\n\n💡 **Grammatika & Maslahat:**\n❌ Notoʻgʻri: I go to park\n✅ Toʻgʻri: I went to the park"
     cleaned = clean_text_for_speech(sample)
     assert "Hello there!" in cleaned
-    assert "Noto'g'ri" not in cleaned
+    assert "Notoʻgʻri" not in cleaned
     assert "Grammatika" not in cleaned
 
 

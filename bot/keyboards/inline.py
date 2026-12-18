@@ -56,7 +56,7 @@ def get_voice_keyboard() -> InlineKeyboardMarkup:
 
 def get_settings_keyboard(audio_enabled: bool, current_level: str, current_voice: str) -> InlineKeyboardMarkup:
     """Settings screen keyboard."""
-    audio_label = "🔊 Ovozli javob: YONIQ" if audio_enabled else "🔇 Ovozli javob: O'CHIQ"
+    audio_label = "🔊 Ovozli javob: YONIQ" if audio_enabled else "🔇 Ovozli javob: OʻCHIQ"
     return InlineKeyboardMarkup(
         inline_keyboard=[
             [
@@ -94,10 +94,10 @@ def get_word_action_keyboard(word: str) -> InlineKeyboardMarkup:
         inline_keyboard=[
             [
                 InlineKeyboardButton(text="🔊 Talaffuzini eshitish", callback_data=f"listen_word:{word}"),
-                InlineKeyboardButton(text="⭐ Lug'atimga saqlash", callback_data=f"save_word:{word}"),
+                InlineKeyboardButton(text="⭐ Lugʻatimga saqlash", callback_data=f"save_word:{word}"),
             ],
             [
-                InlineKeyboardButton(text="🔄 Boshqa so'z olish", callback_data="next_word"),
+                InlineKeyboardButton(text="🔄 Boshqa soʻz olish", callback_data="next_word"),
             ],
         ]
     )

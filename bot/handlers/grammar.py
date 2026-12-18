@@ -19,11 +19,11 @@ async def btn_grammar_mode(message: Message) -> None:
     await update_user_mode(message.from_user.id, "grammar")
     text = (
         "✍️ <b>Grammatika tekshirish rejimi</b>\n\n"
-        "Menga tekshirtirmoqchi bo'lgan istalgan inglizcha jumlani yoki matnni yuboring.\n\n"
+        "Menga tekshirtirmoqchi boʻlgan istalgan inglizcha jumlani yoki matnni yuboring.\n\n"
         "Men quyidagilarni aniqlab beraman:\n"
         "• ❌ Grammatik, zamon va predlog xatolar\n"
-        "• ✅ Mukammal to'g'ri variant\n"
-        "• 💡 O'zbek tilida qoidaning batafsil izohi\n"
+        "• ✅ Mukammal toʻgʻri variant\n"
+        "• 💡 Oʻzbek tilida qoidaning batafsil izohi\n"
         "• 🌟 Native (haqiqiy inglizlar) aytadigan tabiiy iboralar\n\n"
         "<i>Matningizni shu yerga yozing:</i>"
     )

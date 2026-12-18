@@ -19,7 +19,7 @@ IELTS_TOPICS = {
         "1. <i>Where is your hometown and what do you like most about it?</i>\n"
         "2. <i>How do you usually spend your weekends?</i>\n"
         "3. <i>Do you prefer studying/working in the morning or evening? Why?</i>\n\n"
-        "🎙️ <b>Javobingizni audio (voice) orqali yoki matn shaklida yuboring!</b> Men sizning javoblaringizni Band score va 4 ta mezon bo'yicha baholayman."
+        "🎙️ <b>Javobingizni audio (voice) orqali yoki matn shaklida yuboring!</b> Men sizning javoblaringizni Band score va 4 ta mezon boʻyicha baholayman."
     ),
     "2": (
         "🎯 <b>IELTS Speaking — Part 2 (Long Turn / Cue Card)</b>\n\n"
@@ -30,7 +30,7 @@ IELTS_TOPICS = {
         "• Who taught you or how you learned it\n"
         "• Why it was difficult or easy\n"
         "• And explain why this skill is important in your life.\n\n"
-        "⏱️ O'ylab olish uchun 1 daqiqa vaqt oling, so'ngra <b>1-2 daqiqalik ovozli xabar (voice)</b> yuboring!"
+        "⏱️ Oʻylab olish uchun 1 daqiqa vaqt oling, soʻngra <b>1-2 daqiqalik ovozli xabar (voice)</b> yuboring!"
     ),
     "3": (
         "🎯 <b>IELTS Speaking — Part 3 (Two-way Discussion)</b>\n\n"
@@ -50,7 +50,7 @@ async def btn_ielts_mode(message: Message) -> None:
     await update_user_mode(message.from_user.id, "ielts")
     text = (
         "🎯 <b>IELTS Mock Speaking Imtihoni</b>\n\n"
-        "Ushbu bo'limda siz xuddi real IELTS imtihonidagidek ingliz tili darajangizni sinab ko'rishingiz mumkin.\n\n"
+        "Ushbu boʻlimda siz xuddi real IELTS imtihonidagidek ingliz tili darajangizni sinab koʻrishingiz mumkin.\n\n"
         "<b>Qaysi bosqichni topshirmoqchisiz?</b>"
     )
     await message.answer(text, reply_markup=get_ielts_keyboard(), parse_mode="HTML")
@@ -69,8 +69,8 @@ async def cb_ielts_part(callback: CallbackQuery) -> None:
 async def cb_ielts_finish(callback: CallbackQuery) -> None:
     """Finish mock test and encourage continued practice."""
     await callback.message.edit_text(
-        "🏁 <b>IELTS Mock mashg'uloti yakunlandi!</b>\n\n"
-        "Muntazam ravishda har kuni 15-20 daqiqa ovozli javob berish orqali speaking darajangizni <b>Band 7.5+</b> ga ko'tarishingiz mumkin.\n\n"
+        "🏁 <b>IELTS Mock mashgʻuloti yakunlandi!</b>\n\n"
+        "Muntazam ravishda har kuni 15-20 daqiqa ovozli javob berish orqali speaking darajangizni <b>Band 7.5+</b> ga koʻtarishingiz mumkin.\n\n"
         "Yangi suhbat uchun pastdagi menyudan foydalaning.",
         parse_mode="HTML",
     )

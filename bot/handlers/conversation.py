@@ -29,7 +29,7 @@ async def btn_conversation_mode(message: Message) -> None:
         "• <i>\"Hello! How are you doing today?\"</i>\n"
         "• <i>\"I want to talk about my future plans.\"</i>\n"
         "• <i>\"Can you ask me some questions about travel?\"</i>\n\n"
-        "Men sizga inglizcha javob beraman, xatolaringiz bo'lsa to'g'irlayman va ovozli talaffuz bilan qaytaraman! 🎙️"
+        "Men sizga inglizcha javob beraman, xatolaringiz boʻlsa toʻgʻirlayman va ovozli talaffuz bilan qaytaraman! 🎙️"
     )
     await message.answer(text, reply_markup=get_main_keyboard(), parse_mode="HTML")
 

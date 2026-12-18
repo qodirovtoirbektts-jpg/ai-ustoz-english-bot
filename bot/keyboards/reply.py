@@ -11,7 +11,7 @@ def get_main_keyboard() -> ReplyKeyboardMarkup:
             ],
             [
                 KeyboardButton(text="🎯 IELTS Mock Speaking"),
-                KeyboardButton(text="📚 Kun So'zi & Lug'at"),
+                KeyboardButton(text="📚 Kun Soʻzi & Lugʻat"),
             ],
             [
                 KeyboardButton(text="🧩 Tezkor Quiz (Test)"),
